@@ -1,0 +1,28 @@
+Crie um web app chamado "Classificador de Chamados" para triagem automática de chamados de suporte usando IA.
+
+CONTEXTO E FONTE DE DADOS
+O app deve ler dados de uma planilha do Google Sheets chamada exatamente "Chamados_Suporte", localizada na raiz do Google Drive do usuário (não dentro de subpastas). A planilha tem estas colunas, nesta ordem: id, cliente, data, descricao, status.
+
+IMPORTANTE - EXPERIÊNCIA INICIAL SEM LOGIN OBRIGATÓRIO
+Antes de pedir qualquer conexão com o Google Sheets ou qualquer login, o app deve abrir já mostrando dados de exemplo simulados localmente (mock data), com pelo menos 5 chamados fictícios variados (um bug técnico, uma dúvida comercial, um caso urgente, uma questão financeira e um caso ambíguo). O usuário precisa conseguir ver o app funcionando, navegar pelos cards e clicar nos botões sem precisar se autenticar primeiro. A opção de conectar a uma planilha real do Google Sheets deve aparecer como um botão opcional, claramente identificado como "Conectar planilha real (opcional)", separado da experiência principal.
+
+FUNCIONALIDADE PRINCIPAL
+Para cada chamado com status "aberto" (seja nos dados de exemplo ou na planilha real conectada), o app deve:
+1. Classificar a categoria: Bug Técnico, Dúvida Comercial, Financeiro ou Feedback
+2. Definir a prioridade: Baixa, Média, Alta ou Urgente
+3. Gerar um rascunho de resposta personalizada e profissional para o cliente, chamando-o pelo nome
+4. Indicar se o chamado precisa de escalação humana (sim ou não) e o motivo da decisão
+
+INTERFACE
+Mostre os resultados em um painel com um card por chamado. Cada card deve ter uma cor de borda de acordo com a prioridade: vermelho para Urgente, laranja para Alta, amarelo para Média, verde para Baixa.
+
+Cada card deve conter dois botões funcionais:
+- "Editar resposta": abre um campo de texto editável com o rascunho gerado, permitindo que o usuário modifique o texto livremente antes de confirmar
+- "Aprovar e enviar": ao ser clicado, deve mudar visualmente o status do card para "Respondido" (com um selo ou indicador visual claro), desabilitar os botões daquele card e simular o envio com uma mensagem de confirmação temporária na tela (mesmo que não exista envio real de e-mail). Esse botão precisa ter um retorno visual imediato e funcional ao ser clicado, sem necessidade de configuração externa para funcionar na demonstração.
+
+Adicione também um contador no topo da tela mostrando quantos chamados estão pendentes e quantos já foram respondidos.
+
+REQUISITOS TÉCNICOS
+Use Structured Outputs para garantir que a resposta do modelo sempre venha em um formato fixo e previsível (categoria, prioridade, resposta_rascunho, escalacao_humana, motivo_escalacao), evitando variações de formato entre execuções.
+
+Use temperatura baixa (entre 0.2 e 0.4) para manter consistência nas classificações entre execuções diferentes do mesmo chamado.
